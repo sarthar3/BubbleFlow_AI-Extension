@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "BubbleFlow AI",
+  "version": "2.0",
+  "description": "Enterprise-grade visual automation with AI, voice control, scheduling, multi-tab workflows, and team collaboration.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "alarms",
+    "notifications",
+    "webRequest",
+    "unlimitedStorage",
+    "clipboardWrite",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+B"
+      }
+    },
+    "run_automation": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+P"
+      },
+      "description": "Run current automation"
+    },
+    "toggle_recording": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+R"
+      },
+      "description": "Toggle recording mode"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*.png", "*.jpg", "*.svg"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

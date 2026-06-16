@@ -1,0 +1,1060 @@
+/* Root resets to prevent host page stylesheet inheritance conflicts */
+.bf-reset {
+  all: initial;
+  box-sizing: border-box;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  color: #f3f4f6 !important;
+}
+.bf-reset * {
+  box-sizing: border-box;
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Floating Sidebar Panel */
+.bf-panel {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  width: 360px !important;
+  height: calc(100vh - 40px) !important;
+  background: rgba(10, 10, 15, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important,
+              0 0 30px rgba(99, 102, 241, 0.15) !important;
+  z-index: 9999999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s !important;
+  opacity: 0;
+  transform: translateX(400px) scale(0.95);
+}
+
+.bf-panel.bf-open {
+  opacity: 1 !important;
+  transform: translateX(0) scale(1) !important;
+}
+
+/* Minimize/Trigger Button */
+.bf-trigger-btn {
+  position: fixed !important;
+  bottom: 30px !important;
+  right: 30px !important;
+  width: 60px !important;
+  height: 60px !important;
+  background: linear-gradient(135deg, #6366f1, #d946ef) !important;
+  border-radius: 50% !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5) !important,
+              0 0 0 4px rgba(255, 255, 255, 0.1) !important;
+  cursor: pointer !important;
+  z-index: 9999998 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.3s, box-shadow 0.3s !important;
+}
+
+.bf-trigger-btn:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 6px 25px rgba(217, 70, 239, 0.7) !important,
+              0 0 0 6px rgba(255, 255, 255, 0.2) !important;
+}
+
+.bf-trigger-btn svg {
+  width: 28px !important;
+  height: 28px !important;
+  fill: #fff !important;
+  transition: transform 0.3s !important;
+}
+
+.bf-trigger-btn.bf-active svg {
+  transform: rotate(45deg) !important;
+}
+
+/* Panel Header */
+.bf-header {
+  padding: 20px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.bf-logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.bf-logo-dot {
+  width: 8px !important;
+  height: 8px !important;
+  background: #d946ef !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 10px #d946ef !important;
+  animation: bf-pulse 1.5s infinite alternate !important;
+}
+
+.bf-logo-text {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.5px !important;
+  background: linear-gradient(135deg, #6366f1, #d946ef) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.bf-close-panel {
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  opacity: 0.6 !important;
+  padding: 4px !important;
+  transition: opacity 0.2s !important;
+}
+
+.bf-close-panel:hover {
+  opacity: 1 !important;
+}
+
+/* Panel Body */
+.bf-body {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+/* Custom Scrollbar for Panel */
+.bf-body::-webkit-scrollbar {
+  width: 6px !important;
+}
+.bf-body::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.bf-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 3px !important;
+}
+.bf-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Control Buttons Section */
+.bf-controls {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+}
+
+.bf-btn {
+  padding: 12px 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.2s !important;
+}
+
+.bf-btn-primary {
+  background: linear-gradient(135deg, #6366f1, #d946ef) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3) !important;
+}
+
+.bf-btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(217, 70, 239, 0.5) !important;
+  transform: translateY(-1px) !important;
+}
+
+.bf-btn-secondary {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.bf-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.bf-btn-active {
+  background: rgba(20, 184, 166, 0.15) !important;
+  border-color: #14b8a6 !important;
+  color: #14b8a6 !important;
+  box-shadow: 0 0 10px rgba(20, 184, 166, 0.2) !important;
+}
+
+.bf-btn-danger {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #ef4444 !important;
+}
+
+.bf-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: #ef4444 !important;
+}
+
+.bf-btn-full {
+  grid-column: span 2 !important;
+}
+
+/* Groq AI Prompt Card */
+.bf-ai-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.bf-ai-header {
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #14b8a6;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bf-ai-input-wrapper {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.bf-ai-textarea {
+  flex: 1 !important;
+  height: 38px !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 8px !important;
+  font-size: 11px !important;
+  resize: none !important;
+  outline: none !important;
+}
+
+.bf-ai-textarea:focus {
+  border-color: #14b8a6 !important;
+}
+
+.bf-ai-send-btn {
+  background: #14b8a6 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  width: 38px !important;
+  height: 38px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: opacity 0.2s !important;
+}
+
+.bf-ai-send-btn:hover {
+  opacity: 0.9 !important;
+}
+
+.bf-ai-send-btn svg {
+  fill: #000 !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Voice Input Card */
+.bf-voice-card {
+  background: rgba(99, 102, 241, 0.04) !important;
+  border: 1px solid rgba(99, 102, 241, 0.15) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.bf-voice-left {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.bf-voice-title {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.bf-voice-status {
+  font-size: 10px !important;
+  color: #9ca3af !important;
+}
+
+/* Voice Wave Animation */
+.bf-voice-wave {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  height: 20px !important;
+}
+
+.bf-wave-bar {
+  width: 3px !important;
+  background: #6366f1 !important;
+  border-radius: 1.5px !important;
+  height: 4px !important;
+  transition: height 0.1s !important;
+}
+
+.bf-voice-active .bf-wave-bar {
+  animation: bf-wave-anim 0.8s ease-in-out infinite alternate !important;
+}
+.bf-voice-active .bf-wave-bar:nth-child(1) { animation-delay: 0.1s !important; background: #6366f1 !important;}
+.bf-voice-active .bf-wave-bar:nth-child(2) { animation-delay: 0.3s !important; background: #d946ef !important;}
+.bf-voice-active .bf-wave-bar:nth-child(3) { animation-delay: 0.2s !important; background: #14b8a6 !important;}
+.bf-voice-active .bf-wave-bar:nth-child(4) { animation-delay: 0.4s !important; background: #6366f1 !important;}
+.bf-voice-active .bf-wave-bar:nth-child(5) { animation-delay: 0.15s !important; background: #d946ef !important;}
+
+/* Steps List */
+.bf-steps-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.bf-steps-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.bf-steps-title {
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  font-weight: 700 !important;
+  color: #9ca3af !important;
+}
+
+.bf-steps-empty {
+  text-align: center !important;
+  padding: 30px 20px !important;
+  border: 1px dashed rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  color: #6b7280 !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+.bf-step-item {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  transition: transform 0.2s, background 0.2s !important;
+}
+
+.bf-step-item:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  transform: translateX(-2px) !important;
+}
+
+.bf-step-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: 1 !important;
+}
+
+.bf-step-number {
+  width: 22px !important;
+  height: 22px !important;
+  background: linear-gradient(135deg, #6366f1, #d946ef) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.4) !important;
+}
+
+.bf-step-details {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  max-width: 200px !important;
+}
+
+.bf-step-action {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.bf-step-target {
+  font-size: 10px !important;
+  color: #9ca3af !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.bf-step-value {
+  font-size: 10px !important;
+  color: #14b8a6 !important;
+  font-style: italic !important;
+}
+
+.bf-step-actions {
+  display: flex !important;
+  gap: 6px !important;
+}
+
+.bf-step-del-btn {
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  opacity: 0.5 !important;
+  padding: 4px !important;
+  transition: opacity 0.2s, color 0.2s !important;
+}
+
+.bf-step-del-btn:hover {
+  opacity: 1 !important;
+  color: #ef4444 !important;
+}
+
+/* Playback Progress Indicator */
+.bf-step-executing {
+  border-color: #14b8a6 !important;
+  background: rgba(20, 184, 166, 0.05) !important;
+  box-shadow: 0 0 10px rgba(20, 184, 166, 0.1) !important;
+}
+
+.bf-step-executing .bf-step-number {
+  background: #14b8a6 !important;
+  box-shadow: 0 0 8px rgba(20, 184, 166, 0.5) !important;
+}
+
+/* Placed Visual Bubbles on Host Webpage */
+.bf-bubble {
+  position: absolute !important;
+  width: 28px !important;
+  height: 28px !important;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important; /* Default Click Blue */
+  border: 2px solid #fff !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 
+              0 0 10px rgba(59, 130, 246, 0.5) !important;
+  z-index: 9999990 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: transform 0.2s !important;
+  animation: bf-bubble-spawn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Color overrides based on bubble types */
+.bf-bubble-click {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(59, 130, 246, 0.5) !important;
+}
+.bf-bubble-type {
+  background: linear-gradient(135deg, #10b981, #047857) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(16, 185, 129, 0.5) !important;
+}
+.bf-bubble-ai {
+  background: linear-gradient(135deg, #8b5cf6, #d946ef) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(139, 92, 246, 0.5) !important;
+}
+.bf-bubble-scrape {
+  background: linear-gradient(135deg, #f97316, #ea580c) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(249, 115, 22, 0.5) !important;
+}
+.bf-bubble-logic {
+  background: linear-gradient(135deg, #eab308, #ca8a04) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(234, 179, 8, 0.5) !important;
+}
+
+.bf-bubble:hover {
+  transform: scale(1.15) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 
+              0 0 15px rgba(217, 70, 239, 0.8) !important;
+}
+
+.bf-bubble-highlighted {
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.4),
+              0 0 15px rgba(20, 184, 166, 0.8) !important;
+  border-color: #14b8a6 !important;
+}
+
+/* Pulsing effect under bubble */
+.bf-bubble::after {
+  content: '' !important;
+  position: absolute !important;
+  top: -6px !important;
+  left: -6px !important;
+  right: -6px !important;
+  bottom: -6px !important;
+  border-radius: 50% !important;
+  border: 2px solid #d946ef !important;
+  opacity: 0 !important;
+  animation: bf-pulse-ring 1.5s infinite !important;
+  pointer-events: none !important;
+}
+
+/* Element highlight border */
+.bf-selector-highlight {
+  position: absolute !important;
+  border: 2px dashed #d946ef !important;
+  background: rgba(217, 70, 239, 0.08) !important;
+  border-radius: 6px !important;
+  z-index: 9999980 !important;
+  pointer-events: none !important;
+  box-shadow: 0 0 12px rgba(217, 70, 239, 0.3) !important;
+  animation: bf-border-pulse 1.5s infinite alternate !important;
+  transition: top 0.1s, left 0.1s, width 0.1s, height 0.1s !important;
+}
+
+/* Bubble Config Tooltip/Popover */
+.bf-tooltip {
+  position: absolute !important;
+  background: #111118 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  width: 210px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+  z-index: 9999995 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  font-family: 'Outfit', sans-serif !important;
+  color: #fff !important;
+  animation: bf-tooltip-fade 0.2s ease-out !important;
+}
+
+.bf-tooltip-title {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  color: #9ca3af !important;
+  margin-bottom: 2px !important;
+}
+
+.bf-tooltip select,
+.bf-tooltip input {
+  width: 100% !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 6px !important;
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+  color: #fff !important;
+  outline: none !important;
+}
+
+.bf-tooltip select:focus,
+.bf-tooltip input:focus {
+  border-color: #6366f1 !important;
+}
+
+.bf-tooltip-buttons {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  margin-top: 4px !important;
+}
+
+.bf-tooltip-btn {
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  border: none !important;
+}
+
+.bf-tooltip-save {
+  background: #14b8a6 !important;
+  color: #000 !important;
+}
+
+.bf-tooltip-delete {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+}
+
+.bf-tooltip-delete:hover {
+  background: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Animations */
+@keyframes bf-pulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes bf-pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes bf-border-pulse {
+  0% { border-color: #6366f1; box-shadow: 0 0 6px rgba(99, 102, 241, 0.2); }
+  100% { border-color: #d946ef; box-shadow: 0 0 15px rgba(217, 70, 239, 0.4); }
+}
+
+@keyframes bf-bubble-spawn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bf-tooltip-fade {
+  0% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bf-wave-anim {
+  0% { height: 4px; }
+  100% { height: 18px; }
+}
+
+/* Smart Action Recorder styles */
+.bf-recording-banner {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  background: rgba(220, 38, 38, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: white !important;
+  text-align: center !important;
+  padding: 10px 20px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  z-index: 9999996 !important;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  font-family: 'Outfit', sans-serif !important;
+  transition: transform 0.3s ease-out !important;
+  transform: translateY(-100%);
+}
+
+.bf-recording-banner.bf-recording-active {
+  transform: translateY(0) !important;
+}
+
+.bf-recording-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #fff;
+  border-radius: 50%;
+  animation: bf-recording-pulse 1s infinite alternate;
+}
+
+@keyframes bf-recording-pulse {
+  from { opacity: 0.3; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+/* CSV and Sheet Importer elements */
+.bf-data-importer-container {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.bf-data-importer-textarea {
+  width: 100% !important;
+  height: 60px !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 8px !important;
+  font-size: 11px !important;
+  color: #fff !important;
+  resize: none !important;
+  outline: none !important;
+}
+
+.bf-data-importer-textarea:focus {
+  border-color: #f97316 !important;
+}
+
+.bf-logic-block {
+  border-left: 2px solid #ca8a04 !important;
+  padding-left: 8px !important;
+}
+
+
+/* Gesture Canvas */
+.bf-gesture-canvas {
+  background: rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(2px) !important;
+}
+
+/* Draggable Steps */
+.bf-step-item {
+  cursor: move !important;
+  user-select: none !important;
+}
+
+.bf-step-item[draggable="true"] {
+  opacity: 1 !important;
+  transition: opacity 0.2s !important;
+}
+
+.bf-step-item.dragging {
+  opacity: 0.5 !important;
+}
+
+/* Loop indicator */
+.bf-step-item.has-loop::before {
+  content: "🔁" !important;
+  position: absolute !important;
+  left: -20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-size: 14px !important;
+}
+
+/* Webhook indicator */
+.bf-step-item.has-webhook::after {
+  content: "🔗" !important;
+  position: absolute !important;
+  right: -20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-size: 14px !important;
+}
+
+/* Multi-tab indicator */
+.bf-step-item.multi-tab::before {
+  content: "📑" !important;
+  position: absolute !important;
+  left: -20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-size: 14px !important;
+}
+
+/* Hover bubble style */
+.bf-bubble-hover {
+  background: linear-gradient(135deg, #f59e0b, #ef4444) !important;
+  animation: bf-pulse-hover 1.5s infinite !important;
+}
+
+@keyframes bf-pulse-hover {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+
+/* Agent mode indicator */
+.bf-agent-active {
+  position: fixed !important;
+  top: 10px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+  color: white !important;
+  padding: 12px 24px !important;
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  z-index: 99999999 !important;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.5) !important;
+  animation: bf-pulse 1.5s infinite !important;
+}
+
+/* Modal Overlay & Modal Window Styling */
+.bf-modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(5, 5, 8, 0.7) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 100000000 !important;
+  animation: bf-tooltip-fade 0.25s ease-out !important;
+}
+
+.bf-modal-content {
+  background: rgba(18, 18, 28, 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  width: 380px !important;
+  max-width: 90% !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important,
+              0 0 0 1px rgba(99, 102, 241, 0.1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.bf-modal-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding-bottom: 12px !important;
+}
+
+.bf-modal-title {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.bf-modal-close {
+  background: none !important;
+  border: none !important;
+  font-size: 24px !important;
+  color: #9ca3af !important;
+  cursor: pointer !important;
+  transition: color 0.2s !important;
+}
+
+.bf-modal-close:hover {
+  color: #ef4444 !important;
+}
+
+.bf-modal-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.bf-modal-body .bf-input-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+.bf-modal-body .bf-input-group label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #9ca3af !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.bf-modal-body .bf-input-group input,
+.bf-modal-body .bf-input-group select {
+  width: 100% !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 12px !important;
+  color: #fff !important;
+  outline: none !important;
+  transition: all 0.2s !important;
+}
+
+.bf-modal-body .bf-input-group input:focus,
+.bf-modal-body .bf-input-group select:focus {
+  border-color: #6366f1 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.bf-modal-textarea {
+  width: 100% !important;
+  height: 140px !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  color: #34d399 !important;
+  font-family: monospace !important;
+  font-size: 11px !important;
+  resize: none !important;
+  outline: none !important;
+}
+
+.bf-modal-footer {
+  display: flex !important;
+  gap: 12px !important;
+  justify-content: flex-end !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding-top: 14px !important;
+}
+
+/* Toast Container & Notification Styling */
+#bf-toast-container {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  z-index: 100000001 !important;
+  pointer-events: none !important;
+}
+
+.bf-toast {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  background: rgba(18, 18, 28, 0.9) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  width: 320px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+  pointer-events: auto !important;
+  transform: translateX(-120%) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s !important;
+  opacity: 0 !important;
+}
+
+.bf-toast.bf-toast-show {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+}
+
+.bf-toast.bf-toast-hide {
+  transform: translateX(-120%) !important;
+  opacity: 0 !important;
+}
+
+.bf-toast-success { border-left: 4px solid #10b981 !important; }
+.bf-toast-error { border-left: 4px solid #ef4444 !important; }
+.bf-toast-warning { border-left: 4px solid #f59e0b !important; }
+.bf-toast-info { border-left: 4px solid #6366f1 !important; }
+
+.bf-toast-icon {
+  font-size: 16px !important;
+  line-height: 1 !important;
+  margin-top: 1px !important;
+}
+
+.bf-toast-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.bf-toast-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+}
+
+.bf-toast-msg {
+  font-size: 10px !important;
+  color: #9ca3af !important;
+  line-height: 1.4 !important;
+}
+
+
+/* Whisper recording indicator */
+.bf-whisper-recording {
+  position: fixed !important;
+  bottom: 100px !important;
+  right: 30px !important;
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: white !important;
+  padding: 12px 20px !important;
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  z-index: 99999998 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.5) !important;
+}
+
+.bf-whisper-recording::before {
+  content: "🎤" !important;
+  animation: bf-pulse 1s infinite !important;
+}
+
+/* Scroll step indicator */
+.bf-bubble-scroll {
+  background: linear-gradient(135deg, #06b6d4, #0891b2) !important;
+}
+
+/* Screenshot indicator */
+.bf-step-item.has-screenshot::after {
+  content: "📸" !important;
+  position: absolute !important;
+  right: -20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-size: 14px !important;
+}
+
+/* Workspace indicator */
+.bf-workspace-badge {
+  position: fixed !important;
+  top: 10px !important;
+  right: 400px !important;
+  background: rgba(99, 102, 241, 0.2) !important;
+  border: 1px solid rgba(99, 102, 241, 0.4) !important;
+  color: #a5b4fc !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  z-index: 9999997 !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* Folder indicator in steps list */
+.bf-folder-badge {
+  display: inline-block !important;
+  background: rgba(168, 85, 247, 0.2) !important;
+  border: 1px solid rgba(168, 85, 247, 0.4) !important;
+  color: #c084fc !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  font-size: 10px !important;
+  margin-left: 8px !important;
+}

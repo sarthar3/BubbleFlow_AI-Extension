@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BubbleFlow AI Automation Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card-bg: #12121a;
+      --accent-primary: #6366f1;
+      --accent-secondary: #d946ef;
+      --accent-teal: #14b8a6;
+      --accent-amber: #f59e0b;
+      --text: #f3f4f6;
+      --text-mute: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle {
+      color: var(--text-mute);
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mute);
+    }
+    input[type="text"],
+    input[type="password"],
+    select {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: var(--accent-primary);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.15);
+    }
+    button.submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: inherit;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button.submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(217, 70, 239, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .status-alert {
+      display: none;
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid var(--accent-teal);
+      color: var(--accent-teal);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    /* Interactive Test Widgets */
+    .test-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      margin-top: 20px;
+    }
+    .test-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-mute);
+      margin-bottom: 12px;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(20, 184, 166, 0.15);
+      color: var(--accent-teal);
+      border: 1px solid var(--accent-teal);
+    }
+    .status-badge.out-of-stock {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border-color: #ef4444;
+    }
+    
+    .log-box {
+      width: 100%;
+      height: 100px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 11px;
+      padding: 10px;
+      overflow-y: auto;
+      color: #34d399;
+      box-sizing: border-box;
+      margin-top: 8px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BubbleFlow <span class="gradient-text">Test Bench</span></h1>
+    <p class="subtitle">An advanced playground to verify loops, variables mapping, conditionals, and healing.</p>
+    
+    <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();">
+      <div class="form-group">
+        <label id="username-label" for="username">Username / Search Term</label>
+        <input type="text" id="username" placeholder="Type a search topic or username..." required autocomplete="off">
+      </div>
+      
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="artificial-intelligence">Artificial Intelligence</option>
+          <option value="web-development">Web Development</option>
+          <option value="voice-commands">Voice Assistant Systems</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px;">
+        <input type="checkbox" id="newsletter" style="width: 16px; height: 16px; accent-color: var(--accent-primary);">
+        <label for="newsletter" style="cursor: pointer; user-select: none;">Subscribe to AI newsletter</label>
+      </div>
+      
+      <button type="submit" class="submit-btn" id="submit-action-btn">Launch Automation Test</button>
+    </form>
+    
+    <div class="status-alert" id="sandbox-alert">
+      🎉 Test successful! Form was submitted correctly.
+    </div>
+
+    <!-- Self-Healing Simulator -->
+    <div class="test-box">
+      <div class="test-title">🛠️ Self-Healing Selector Simulator</div>
+      <p style="font-size: 11px; color: var(--text-mute); margin-bottom: 12px; line-height: 1.4;">
+        Record a step clicking the Username field. Then click "Mutate DOM Elements". It will change input ID and labels dynamically. Run your playback to test if the bubble heals and still finds it!
+      </p>
+      <button class="btn-secondary" id="mutate-dom-btn">Mutate DOM Elements</button>
+      <span style="font-size: 11px; margin-left: 10px;" id="mutate-status">Status: Normal</span>
+    </div>
+
+    <!-- Loops and Conditionals Simulator -->
+    <div class="test-box">
+      <div class="test-title">🔀 Loop & Conditional Branch Tester</div>
+      <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 10px;">
+        <label style="font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="checkbox" id="toggle-stock" style="accent-color: var(--accent-amber);">
+          Simulate Out of Stock State
+        </label>
+        <div>
+          Current Stock Status: <span class="status-badge" id="stock-badge">In Stock</span>
+        </div>
+      </div>
+      
+      <div class="test-title" style="margin-top: 15px;">📜 Submissions Audit Log</div>
+      <div class="log-box" id="audit-log">
+        [System Initialization] Ready for bulk macro test data...
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let submitCount = 0;
+    
+    function logMessage(msg) {
+      const log = document.getElementById('audit-log');
+      log.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleSandboxSubmit() {
+      submitCount++;
+      const username = document.getElementById('username').value;
+      const category = document.getElementById('category').value;
+      const subscribe = document.getElementById('newsletter').checked;
+      
+      const alertEl = document.getElementById('sandbox-alert');
+      alertEl.innerHTML = `🎉 <strong>Submission #${submitCount}!</strong> Mapped: Topic = "<em>${username}</em>", Category = "<em>${category}</em>"`;
+      alertEl.style.display = 'block';
+      
+      logMessage(`Submission #${submitCount}: User="${username}", Category="${category}", Newsletter=${subscribe}`);
+      
+      setTimeout(() => {
+        alertEl.style.display = 'none';
+      }, 4000);
+    }
+
+    // Mutate DOM to trigger self-healing
+    document.getElementById('mutate-dom-btn').addEventListener('click', () => {
+      const usernameInput = document.getElementById('username');
+      const label = document.getElementById('username-label');
+      const statusSpan = document.getElementById('mutate-status');
+      
+      if (usernameInput) {
+        // Mutate ID and class to break standard querySelector
+        usernameInput.id = 'mutated-username-field-' + Math.floor(Math.random() * 1000);
+        usernameInput.placeholder = 'Search mutated fields...';
+        label.innerText = 'Search Mutated Field (Label Changed)';
+        label.setAttribute('for', usernameInput.id);
+        
+        statusSpan.innerText = 'Status: MUTATED (IDs broke!)';
+        statusSpan.style.color = '#ef4444';
+        
+        logMessage(`DOM Mutated! Previous selectors broke. Element text and placeholders remained similar.`);
+      }
+    });
+
+    // Toggle out of stock simulation
+    document.getElementById('toggle-stock').addEventListener('change', (e) => {
+      const badge = document.getElementById('stock-badge');
+      if (e.target.checked) {
+        badge.innerText = 'Out of Stock';
+        badge.className = 'status-badge out-of-stock';
+        logMessage(`Stock state changed to: Out of Stock`);
+      } else {
+        badge.innerText = 'In Stock';
+        badge.className = 'status-badge';
+        logMessage(`Stock state changed to: In Stock`);
+      }
+    });
+  </script>
+</body>
+</html>

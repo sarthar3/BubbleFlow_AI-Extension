@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BubbleFlow AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <h1>BubbleFlow <span class="gradient-text">AI</span></h1>
+      </div>
+      <p class="tagline">Visual Automation & Voice Assistant</p>
+    </div>
+
+    <div class="main-actions">
+      <button id="launch-btn" class="primary-btn">
+        <span class="btn-text">Launch Dashboard</span>
+        <span class="btn-glow"></span>
+      </button>
+      <button id="marketplace-btn" class="secondary-btn">
+        🛒 Browse Marketplace
+      </button>
+      <button id="analytics-btn" class="secondary-btn">
+        📊 View Analytics
+      </button>
+    </div>
+
+    <div class="section-title">Groq AI Settings</div>
+    <div class="settings-panel">
+      <div class="input-group">
+        <label for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="gsk_..." autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="model-select">Groq Model</label>
+        <select id="model-select">
+          <option value="llama-3.3-70b-versatile">Llama 3.3 70B (Recommended)</option>
+          <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fast)</option>
+          <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-title">Personal AI Memory</div>
+    <div class="settings-panel" style="margin-bottom: 20px;">
+      <div class="input-group">
+        <label for="profile-name">Full Name</label>
+        <input type="text" id="profile-name" placeholder="John Doe">
+      </div>
+      <div class="input-group">
+        <label for="profile-email">Email Address</label>
+        <input type="text" id="profile-email" placeholder="john@example.com">
+      </div>
+      <div class="input-group">
+        <label for="profile-phone">Phone Number</label>
+        <input type="text" id="profile-phone" placeholder="+1 234 567 890">
+      </div>
+      <div class="input-group">
+        <label for="profile-bio">Bio / Resume Summary</label>
+        <input type="text" id="profile-bio" placeholder="AI engineer with 3 years experience...">
+      </div>
+      <button id="save-btn" class="primary-btn" style="margin-top: 10px;">Save Configuration</button>
+    </div>
+
+    <div class="section-title">Workspaces</div>
+    <div class="settings-panel" style="margin-bottom: 20px;">
+      <div class="input-group">
+        <label for="workspace-select">Active Workspace</label>
+        <select id="workspace-select">
+          <option value="default">Default</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+        </select>
+      </div>
+      <button id="new-workspace-btn" class="secondary-btn" style="margin-top: 10px; width: 100%;">
+        ➕ Create New Workspace
+      </button>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="settings-panel" style="margin-bottom: 20px;">
+      <button id="schedule-btn" class="secondary-btn" style="margin-bottom: 8px; width: 100%;">
+        ⏰ Schedule Workflow
+      </button>
+      <button id="monitor-btn" class="secondary-btn" style="margin-bottom: 8px; width: 100%;">
+        👁️ Add Page Monitor
+      </button>
+      <button id="audit-btn" class="secondary-btn" style="width: 100%;">
+        📋 Export Audit Log
+      </button>
+    </div>
+
+    <div class="footer">
+      <p>Click <span class="highlight">Launch</span> to place visual bubbles on the page, dictate inputs, or trigger AI automation.</p>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

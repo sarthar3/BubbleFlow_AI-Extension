@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BubbleFlow AI Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="marketplace.css">
+</head>
+<body>
+  <div class="marketplace-container">
+    <div class="marketplace-header">
+      <div class="header-left">
+        <button id="back-btn" class="icon-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h1>Recipe Marketplace</h1>
+      </div>
+      <div class="header-right">
+        <button id="publish-btn" class="primary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          Publish Recipe
+        </button>
+      </div>
+    </div>
+
+    <div class="marketplace-search">
+      <input type="text" id="search-input" placeholder="Search recipes...">
+      <select id="category-filter">
+        <option value="all">All Categories</option>
+        <option value="productivity">Productivity</option>
+        <option value="ecommerce">E-commerce</option>
+        <option value="social">Social Media</option>
+        <option value="data">Data Collection</option>
+        <option value="testing">Testing</option>
+      </select>
+      <select id="sort-filter">
+        <option value="popular">Most Popular</option>
+        <option value="recent">Most Recent</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+    </div>
+
+    <div class="marketplace-stats">
+      <div class="stat-card">
+        <div class="stat-number" id="total-recipes">0</div>
+        <div class="stat-label">Total Recipes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="your-recipes">0</div>
+        <div class="stat-label">Your Recipes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="total-downloads">0</div>
+        <div class="stat-label">Total Downloads</div>
+      </div>
+    </div>
+
+    <div class="recipes-grid" id="recipes-grid">
+      <!-- Recipe cards will be inserted here -->
+    </div>
+  </div>
+
+  <!-- Publish Modal -->
+  <div id="publish-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Publish Recipe</h2>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label>Recipe Name</label>
+          <input type="text" id="recipe-name" placeholder="e.g., LinkedIn Auto Apply">
+        </div>
+        <div class="input-group">
+          <label>Description</label>
+          <textarea id="recipe-description" placeholder="Describe what your recipe does..."></textarea>
+        </div>
+        <div class="input-group">
+          <label>Category</label>
+          <select id="recipe-category">
+            <option value="productivity">Productivity</option>
+            <option value="ecommerce">E-commerce</option>
+            <option value="social">Social Media</option>
+            <option value="data">Data Collection</option>
+            <option value="testing">Testing</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Tags (comma separated)</label>
+          <input type="text" id="recipe-tags" placeholder="automation, linkedin, jobs">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary-btn cancel-publish">Cancel</button>
+        <button class="primary-btn" id="confirm-publish">Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="marketplace.js"></script>
+</body>
+</html>

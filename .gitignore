@@ -1,0 +1,20 @@
+# Local builds & packages
+*.crx
+*.zip
+releases/
+dist/
+
+# Secret credentials / keys
+*.pem
+config.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temp files
+*.log
+npm-debug.log*
+.idea/
+.vscode/
