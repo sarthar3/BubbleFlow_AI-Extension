@@ -3,6 +3,12 @@
   "name": "BubbleFlow AI",
   "version": "2.0",
   "description": "Enterprise-grade visual automation with AI, voice control, scheduling, multi-tab workflows, and team collaboration.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage",
     "activeTab",
@@ -19,7 +25,13 @@
     "<all_urls>"
   ],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "background": {
     "service_worker": "background.js"
@@ -52,7 +64,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["*.png", "*.jpg", "*.svg"],
+      "resources": ["icons/*.png", "*.png", "*.jpg", "*.svg"],
       "matches": ["<all_urls>"]
     }
   ]

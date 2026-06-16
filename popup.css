@@ -51,13 +51,12 @@ body {
   margin-bottom: 6px;
 }
 
-.logo-dot {
-  width: 10px;
-  height: 10px;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  border-radius: 50%;
-  box-shadow: 0 0 10px var(--primary-color);
-  animation: pulse-glow 2s infinite alternate;
+.logo-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.5));
+  animation: logo-glow 2.5s infinite alternate ease-in-out;
 }
 
 h1 {
@@ -222,14 +221,14 @@ h1 {
   font-weight: 600;
 }
 
-@keyframes pulse-glow {
+@keyframes logo-glow {
   0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 5px rgba(99, 102, 241, 0.4);
+    filter: drop-shadow(0 0 4px rgba(99, 102, 241, 0.4));
+    transform: scale(0.96);
   }
   100% {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(217, 70, 239, 0.7);
+    filter: drop-shadow(0 0 12px rgba(217, 70, 239, 0.7));
+    transform: scale(1.04);
   }
 }
 

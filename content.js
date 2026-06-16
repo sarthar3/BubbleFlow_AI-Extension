@@ -103,10 +103,13 @@ function createPanel() {
   panelEl = document.createElement('div');
   panelEl.id = 'bf-panel';
   panelEl.className = 'bf-reset bf-panel';
+  
+  const logoUrl = chrome.runtime.getURL('icons/icon32.png');
+  
   panelEl.innerHTML = `
     <div class="bf-header">
       <div class="bf-logo">
-        <div class="bf-logo-dot"></div>
+        <img src="${logoUrl}" alt="BubbleFlow AI" class="bf-logo-img">
         <span class="bf-logo-text">BubbleFlow AI</span>
       </div>
       <button class="bf-close-panel" id="bf-close-btn">
